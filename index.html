@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md. Jannatun Naem Refat - Portfolio</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; line-height:1.6; background:#f4f4f4; color:#333; }
+    header { background:#4a90e2; color:white; padding:1rem 0; text-align:center; position:sticky; top:0; z-index:1000; }
+    nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+    section { padding:2rem 1rem; max-width:900px; margin:0 auto; opacity:0; transform: translateY(30px); transition: all 0.8s ease; }
+    section.visible { opacity:1; transform: translateY(0); }
+    h2 { color:#4a90e2; }
+    .skills, .projects, .contact-info { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip { background:#e0e0e0; padding:5px 10px; border-radius:15px; }
+    .card { background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-bottom:1rem; transition: transform 0.3s ease; }
+    .card:hover { transform: translateY(-5px); }
+    footer { text-align:center; padding:1rem 0; background:#333; color:white; margin-top:2rem; }
+    input, textarea { width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+    button { background:#4a90e2; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; transition: background 0.3s ease; }
+    button:hover { background:#357ab8; }
+    img { max-width:100%; height:auto; display:block; margin:0 auto; }
+    .profile-img { width:150px; height:150px; border-radius:50%; object-fit:cover; border:3px solid #4a90e2; transition: transform 0.3s ease; }
+    .profile-img:hover { transform: scale(1.1); }
+    .uni-img { width:300px; max-width:80%; border-radius:15px; transition: transform 0.3s ease; }
+    .uni-img:hover { transform: scale(1.05); }
+    .center { text-align:center; }
+    @media(max-width:600px) {
+      .skills, .projects, .contact-info { flex-direction:column; }
+      .profile-img { width:120px; height:120px; }
+      .uni-img { width:200px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Md. Jannatun Naem Refat</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card center">
+    <img src="Refat.jpeg" alt="Md. Jannatun Naem Refat" class="profile-img">
+    <p>I am currently a 3rd-year B.Sc. CSE student at the University of Liberal Arts Bangladesh. My goal is to become a skilled web developer and eventually a software engineer who builds useful, user-centric solutions.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <span class="chip">HTML</span>
+    <span class="chip">CSS</span>
+    <span class="chip">Web Development</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Smart Medicine Box</h3>
+      <p>A hardware-assisted reminder system that helps patients take medicine on time and logs basic vitals for better adherence.</p>
+      <p>Tags: <span class="chip">IoT</span> <span class="chip">Health Tech</span> <span class="chip">Prototype</span></p>
+      <a href="#"><button>View Details</button></a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card center">
+    <img src="ULAB.jpeg" alt="University of Liberal Arts Bangladesh" class="uni-img">
+    <p>University of Liberal Arts Bangladesh (ULAB)</p>
+    <p>B.Sc. in Computer Science & Engineering (CSE), 3rd Year</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-info">
+    <div class="card" style="flex:1;">
+      <p>Email:jannatun.naem.cse@ulab.edu.bd</p>
+      <p>Phone: +880-1538304504</p>
+      <p>GitHub: <a href="#">https://github.com/your-github</a></p>
+      <p>LinkedIn: <a href="#">https://www.linkedin.com/in/md-jannatun-naem-refat-839655234</a></p>
+    </div>
+    <div class="card" style="flex:1;">
+      <form onsubmit="event.preventDefault(); alert('Demo: Form submitted');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Md. Jannatun Naem Refat. All rights reserved.</p>
+</footer>
+
+<script>
+  // Fade-in animation for sections
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
